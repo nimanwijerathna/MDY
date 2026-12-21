@@ -1,765 +1,706 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MDY - DASHBOARD</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="4d998cab81dc7432===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'brand-green': '#00B140',
-        'on-brand-green': '#002106',
-        'brand-blue': '#2563EB',
-        'on-brand-blue': '#FFFFFF',
-        'brand-pink': '#F751A1',
-        'on-brand-pink': '#3E0022',
-        'brand-orange': '#EC6A06',
-        'on-brand-orange': '#341100',
-        'brand-red': '#E42C2A',
-        'on-brand-red': '#070707',
-        'light-primary': '#006E24',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#00B140',
-        'light-on-primary-container': '#003A0F',
-        'light-secondary': '#0051D5',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#316BF3',
-        'light-on-secondary-container': '#FEFCFF',
-        'light-tertiary': '#B4136D',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FF5CAA',
-        'light-on-tertiary-container': '#65003A',
-        'light-error': '#BF0715',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000B',
-        'light-warning': '#9D4300',
-        'light-on-warning': '#FFFFFF',
-        'light-warning-container': '#FFDBCA',
-        'light-on-warning-container': '#341100',
-        'light-background': '#FAF8FF',
-        'light-on-background': '#131B2E',
-        'light-surface': '#FAF8FF',
-        'light-surface-dim': '#D2D9F4',
-        'light-surface-bright': '#FAF8FF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F2F3FF',
-        'light-surface-container': '#EAEDFF',
-        'light-surface-container-high': '#E2E7FF',
-        'light-surface-container-highest': '#DAE2FD',
-        'light-on-surface': '#131B2E',
-        'light-surface-variant': '#D8E7D3',
-        'light-on-surface-variant': '#3D4A3C',
-        'light-outline': '#6D7B6A',
-        'light-outline-variant': '#BCCBB7',
-        'light-inverse-surface': '#283044',
-        'light-inverse-on-surface': '#EEF0FF',
-        'light-inverse-primary': '#51E169',
-        'dark-primary': '#51E169',
-        'dark-on-primary': '#00390F',
-        'dark-primary-container': '#00B140',
-        'dark-on-primary-container': '#003A0F',
-        'dark-secondary': '#B4C5FF',
-        'dark-on-secondary': '#002A78',
-        'dark-secondary-container': '#0053DB',
-        'dark-on-secondary-container': '#CDD7FF',
-        'dark-tertiary': '#FFB0CD',
-        'dark-on-tertiary': '#640039',
-        'dark-tertiary-container': '#FF5CAA',
-        'dark-on-tertiary-container': '#65003A',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000B',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-warning': '#FFB690',
-        'dark-on-warning': '#552100',
-        'dark-warning-container': '#783200',
-        'dark-on-warning-container': '#FFDBCA',
-        'dark-background': '#0B1326',
-        'dark-on-background': '#DAE2FD',
-        'dark-surface': '#0B1326',
-        'dark-surface-dim': '#0B1326',
-        'dark-surface-bright': '#31394D',
-        'dark-surface-container-lowest': '#060E20',
-        'dark-surface-container-low': '#131B2E',
-        'dark-surface-container': '#171F33',
-        'dark-surface-container-high': '#222A3D',
-        'dark-surface-container-highest': '#2D3449',
-        'dark-on-surface': '#DAE2FD',
-        'dark-surface-variant': '#3D4A3C',
-        'dark-on-surface-variant': '#ACB4CA',
-        'dark-outline': '#6F778E',
-        'dark-outline-variant': '#283044',
-        'dark-inverse-surface': '#DAE2FD',
-        'dark-inverse-on-surface': '#283044',
-        'dark-inverse-primary': '#006E24',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '10px',
-        'lg': '12px',
-        'xl': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Red Hat Text"', 'sans-serif'],
-        'headline': ['"Red Hat Text"', 'sans-serif'],
-        'title': ['"Red Hat Text"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
-        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
-        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '200ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MDY | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="icon" type="image/x-icon"
+        href="https://mahameghadharmayathra.lk/resources/mahamegha-logo.png">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00b050",
+                        secondary: "#1e3a8a",
+                        "background-light": "#f3f4f6",
+                        "background-dark": "#0f172a",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "sidebar-dark": "#111827",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
-<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
 
-  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Persistent Left Sidebar -->
-    <aside class="w-full lg:w-60 shrink-0 min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
-      <div>
-        <!-- Brand Header -->
-        <div class="h-14 px-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center">
-          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-wide uppercase">MDY - DASHBOARD</span>
-        </div>
+<body class="bg-background-light dark:bg-background-dark font-sans text-gray-800 dark:text-gray-200 antialiased transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
 
-        <!-- Primary Navigation -->
-        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
-          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-brand-green text-on-brand-green">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
-          </a>
-
-          <button type="button" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
-            <span class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">manage_accounts</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Users</span>
-            </span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-          </button>
-
-          <button type="button" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
-            <span class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pilgrims</span>
-            </span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-          </button>
-
-          <button type="button" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
-            <span class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Passports</span>
-            </span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-          </button>
-
-          <button type="button" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
-            <span class="flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">public</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Journeys</span>
-            </span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-          </button>
-
-          <a href="#visa" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">badge</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Visa</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- User Profile Footer -->
-      <div class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
-        <button type="button" class="w-full flex items-center justify-between px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
-          <span class="flex items-center gap-gutter-sm">
-            <span class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">U</span>
-            </span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">User</span>
-          </span>
-          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Workspace -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <!-- Signature Green Top Bar -->
-      <header class="h-14 bg-brand-green px-gutter-lg flex items-center justify-between shrink-0">
-        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-brand-green">Dashboard</h1>
-        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-brand-green hover:bg-light-primary-container transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">light_mode</span>
-        </button>
-      </header>
-
-      <!-- Main Content -->
-      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
-        <!-- Breadcrumb & Filter Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">home</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">Dashboard</span>
-          </nav>
-
-          <div class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" data-filter="all" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-brand-green text-on-brand-green">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm">All Destinations</span>
-            </button>
-            <button type="button" data-filter="dambadiwa" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm">Dambadiwa</span>
-            </button>
-            <button type="button" data-filter="lakdiwa" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm">Lakdiwa</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Top KPI Summary Row -->
-        <section aria-label="Key operational metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
-          <!-- Total Pilgrims -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">TOTAL PILGRIMS</span>
-              <span class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary inline-flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
-              </span>
-            </div>
-            <p id="kpi-total-pilgrims" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">711</p>
-            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span id="kpi-male" data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary dark:text-dark-secondary tabular-nums">119 Male</span>
-              <span id="kpi-female" data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">592 Female</span>
-            </div>
-          </article>
-
-          <!-- Passports Summary -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">PASSPORTS</span>
-              <span class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary inline-flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-              </span>
-            </div>
-            <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">62</p>
-            <div class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary dark:text-dark-primary tabular-nums">45 Submitted</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary dark:text-dark-secondary tabular-nums">12 Collected</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error tabular-nums">5 Due</span>
-            </div>
-          </article>
-
-          <!-- Wandana Capacity -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">2026 SCHEDULE CAPACITY</span>
-              <span class="w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary inline-flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
-              </span>
-            </div>
-            <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">730</p>
-            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary dark:text-dark-primary tabular-nums">Q1: 450 Pilgrims</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Q2: 280 Pilgrims</span>
-            </div>
-          </article>
-
-          <!-- Due Passports Alert -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">DUE PASSPORTS ALERT</span>
-              <span class="w-8 h-8 rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container inline-flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_late</span>
-              </span>
-            </div>
-            <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-error dark:text-dark-error tabular-nums">5</p>
-            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3–10 days overdue</span>
-              <a href="#due-passports" data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error hover:underline">Review</a>
-            </div>
-          </article>
-        </section>
-
-        <!-- Analytics & Visual Diagrams -->
-        <section aria-label="Operational Analytics Diagrams" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
-          <!-- Left: Journey Seat Fill Rate Bar Chart (7 cols) -->
-          <div class="xl:col-span-7 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-              <div>
-                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Wandana Seat Fill Rate</h2>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled vs. Remaining seats across 2026 departures</p>
-              </div>
-              <div class="flex items-center gap-gutter-md">
-                <span class="inline-flex items-center gap-gutter-xs">
-                  <span class="w-3 h-3 rounded-sm bg-brand-green inline-block"></span>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled (325)</span>
-                </span>
-                <span class="inline-flex items-center gap-gutter-xs">
-                  <span class="w-3 h-3 rounded-sm bg-brand-orange inline-block"></span>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining (405)</span>
-                </span>
-              </div>
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 transform -translate-x-full md:translate-x-0 md:static md:flex flex-col bg-sidebar-dark text-white border-r border-gray-700 transition-transform duration-200 shrink-0">
+            <div class="h-16 flex items-center justify-between px-6 border-b border-gray-700 bg-gray-900">
+                <span class="text-lg font-bold tracking-wide">MDY - DASHBOARD</span>
+                <button id="mobile-close-btn" type="button" class="md:hidden text-gray-400 hover:text-white" aria-label="Close Menu">
+                    <span class="material-icons-round">close</span>
+                </button>
             </div>
 
-            <div class="w-full overflow-x-auto">
-              <svg viewBox="0 0 640 210" class="w-full h-auto min-w-[480px]" role="img" aria-label="Bar chart of filled versus remaining seats across 8 Wandana departures">
-                <!-- Gridlines -->
-                <line x1="40" y1="20" x2="620" y2="20" stroke="#283044" stroke-width="1" stroke-dasharray="4 4"></line>
-                <line x1="40" y1="60" x2="620" y2="60" stroke="#283044" stroke-width="1" stroke-dasharray="4 4"></line>
-                <line x1="40" y1="100" x2="620" y2="100" stroke="#283044" stroke-width="1" stroke-dasharray="4 4"></line>
-                <line x1="40" y1="140" x2="620" y2="140" stroke="#283044" stroke-width="1" stroke-dasharray="4 4"></line>
-                <line x1="40" y1="180" x2="620" y2="180" stroke="#283044" stroke-width="1"></line>
+            <nav class="flex-1 px-3 py-4 space-y-2 overflow-y-auto scrollbar-hide">
+                <a class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-white bg-primary transition-colors"
+                    href="dashboard.html">
+                    <span class="material-icons-round mr-3">dashboard</span>
+                    Dashboard
+                </a>
 
-                <!-- Y-Axis Labels (0 to 120, scale: 1.333px per seat, y=180 is 0, y=20 is 120) -->
-                <text x="32" y="24" text-anchor="end" fill="#ACB4CA" font-size="11" font-family="Red Hat Mono, monospace">120</text>
-                <text x="32" y="64" text-anchor="end" fill="#ACB4CA" font-size="11" font-family="Red Hat Mono, monospace">90</text>
-                <text x="32" y="104" text-anchor="end" fill="#ACB4CA" font-size="11" font-family="Red Hat Mono, monospace">60</text>
-                <text x="32" y="144" text-anchor="end" fill="#ACB4CA" font-size="11" font-family="Red Hat Mono, monospace">30</text>
-                <text x="32" y="184" text-anchor="end" fill="#ACB4CA" font-size="11" font-family="Red Hat Mono, monospace">0</text>
+                <a class="flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                    href="viewusers.html">
+                    <div class="flex items-center">
+                        <span class="material-icons-round mr-3">people</span>
+                        Users
+                    </div>
+                    <span class="material-icons-round text-xs">chevron_right</span>
+                </a>
 
-                <!-- Feb 01: Est 80 (106.7px), Filled 70 (93.3px), Rem 10 (13.3px) -->
-                <rect x="62" y="86.7" width="32" height="93.3" rx="3" fill="#00B140"></rect>
-                <rect x="62" y="73.3" width="32" height="13.4" rx="3" fill="#EC6A06"></rect>
-                <text x="78" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Feb 01</text>
+                <a class="flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                    href="allfollowers.html">
+                    <div class="flex items-center">
+                        <span class="material-icons-round mr-3">groups</span>
+                        Pilgrims
+                    </div>
+                    <span class="material-icons-round text-xs">expand_more</span>
+                </a>
 
-                <!-- Feb 02: Est 120 (160px), Filled 120 (160px), Rem 0 -->
-                <rect x="134" y="20" width="32" height="160" rx="3" fill="#00B140"></rect>
-                <text x="150" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Feb 02</text>
+                <div class="pl-12 space-y-1">
+                    <a class="flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+                        href="#">
+                        <div class="flex items-center">Add Pilgrim</div>
+                        <span class="material-icons-round text-xs text-gray-500">chevron_right</span>
+                    </a>
 
-                <!-- Mar 01: Est 120, Filled 55 (73.3px), Rem 65 (86.7px) -->
-                <rect x="206" y="106.7" width="32" height="73.3" rx="3" fill="#00B140"></rect>
-                <rect x="206" y="20" width="32" height="86.7" rx="3" fill="#EC6A06"></rect>
-                <text x="222" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Mar 01</text>
+                    <div>
+                        <a class="flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg text-gray-300 hover:text-white hover:bg-gray-800 transition-colors"
+                            href="allfollowers.html">
+                            <div class="flex items-center">All Pilgrims</div>
+                            <span class="material-icons-round text-xs text-gray-500">expand_more</span>
+                        </a>
 
-                <!-- Mar 02: Est 120, Filled 10 (13.3px), Rem 110 (146.7px) -->
-                <rect x="278" y="166.7" width="32" height="13.3" rx="3" fill="#00B140"></rect>
-                <rect x="278" y="20" width="32" height="146.7" rx="3" fill="#EC6A06"></rect>
-                <text x="294" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Mar 02</text>
-
-                <!-- Jun 01: Est 40 (53.3px), Filled 20 (26.7px), Rem 20 (26.7px) -->
-                <rect x="350" y="153.3" width="32" height="26.7" rx="3" fill="#00B140"></rect>
-                <rect x="350" y="126.7" width="32" height="26.6" rx="3" fill="#EC6A06"></rect>
-                <text x="366" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Jun 01</text>
-
-                <!-- Jun 02: Est 40 (53.3px), Filled 5 (6.7px), Rem 35 (46.7px) -->
-                <rect x="422" y="173.3" width="32" height="6.7" rx="3" fill="#00B140"></rect>
-                <rect x="422" y="126.7" width="32" height="46.6" rx="3" fill="#EC6A06"></rect>
-                <text x="438" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Jun 02</text>
-
-                <!-- Aug 01: Est 120, Filled 20 (26.7px), Rem 100 (133.3px) -->
-                <rect x="494" y="153.3" width="32" height="26.7" rx="3" fill="#00B140"></rect>
-                <rect x="494" y="20" width="32" height="133.3" rx="3" fill="#EC6A06"></rect>
-                <text x="510" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Aug 01</text>
-
-                <!-- Sep 01: Est 120, Filled 1 (2px), Rem 119 (158px) -->
-                <rect x="566" y="178" width="32" height="2" rx="1" fill="#00B140"></rect>
-                <rect x="566" y="20" width="32" height="158" rx="3" fill="#EC6A06"></rect>
-                <text x="582" y="198" text-anchor="middle" fill="#ACB4CA" font-size="11" font-family="Instrument Sans, sans-serif">Sep 01</text>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Right: Pilgrim Demographics Donut + Passport Distribution (5 cols) -->
-          <div class="xl:col-span-5 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
-            <!-- Gender Donut -->
-            <div class="flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Pilgrim Demographics</h2>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">711 Total</span>
-              </div>
-
-              <div class="flex items-center gap-gutter-lg">
-                <div class="shrink-0">
-                  <svg viewBox="0 0 120 120" class="w-28 h-28" role="img" aria-label="Donut chart: 83.3% Female, 16.7% Male">
-                    <circle cx="60" cy="60" r="44" fill="none" stroke="#222A3D" stroke-width="14"></circle>
-                    <!-- Female 83.3% of 276.46 = 230.3 -->
-                    <circle cx="60" cy="60" r="44" fill="none" stroke="#F751A1" stroke-width="14" stroke-dasharray="230.3 276.5" transform="rotate(-90 60 60)"></circle>
-                    <!-- Male 16.7% of 276.46 = 46.2 -->
-                    <circle cx="60" cy="60" r="44" fill="none" stroke="#2563EB" stroke-width="14" stroke-dasharray="46.2 276.5" stroke-dashoffset="-230.3" transform="rotate(-90 60 60)"></circle>
-                    <text x="60" y="57" text-anchor="middle" fill="#DAE2FD" font-size="18" font-weight="700" font-family="Red Hat Text, sans-serif">711</text>
-                    <text x="60" y="73" text-anchor="middle" fill="#ACB4CA" font-size="10" font-family="Instrument Sans, sans-serif">Pilgrims</text>
-                  </svg>
+                        <div class="pl-6 ml-4 space-y-1">
+                            <a class="flex items-center px-3 py-2 text-xs font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                                href="allfollowers_dambadiwa.html">
+                                <span class="w-4 h-4 rounded-full overflow-hidden mr-3 shrink-0 border border-gray-700">
+                                    <img src="https://flagpedia.net/data/flags/h80/in.png"
+                                        class="w-full h-full object-cover" alt="India">
+                                </span>
+                                Dambadiwa
+                            </a>
+                            <a class="flex items-center px-3 py-2 text-xs font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                                href="allfollowers_lakdiwa.html">
+                                <span class="w-4 h-4 rounded-full overflow-hidden mr-3 shrink-0 border border-gray-700">
+                                    <img src="https://flagpedia.net/data/flags/h80/lk.png"
+                                        class="w-full h-full object-cover" alt="Sri Lanka">
+                                </span>
+                                Lakdiwa
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex-1 flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-gutter-xs">
-                      <span class="w-3 h-3 rounded-sm bg-brand-pink inline-block"></span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Female</span>
-                    </span>
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-tertiary dark:text-dark-tertiary tabular-nums">592 (83.3%)</span>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-gutter-xs">
-                      <span class="w-3 h-3 rounded-sm bg-brand-blue inline-block"></span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Male</span>
-                    </span>
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary dark:text-dark-secondary tabular-nums">119 (16.7%)</span>
-                  </div>
-                  <div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dambadiwa / Lakdiwa</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">690 / 21</span>
-                  </div>
+                <a class="flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                    href="submittedList.html">
+                    <div class="flex items-center">
+                        <span class="material-icons-round mr-3">menu_book</span>
+                        Passports
+                    </div>
+                    <span class="material-icons-round text-xs text-gray-500">chevron_right</span>
+                </a>
+
+                <a class="flex items-center justify-between px-4 py-2 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                    href="projects.html">
+                    <div class="flex items-center">
+                        <span class="material-icons-round mr-3">public</span>
+                        Journeys
+                    </div>
+                    <span class="material-icons-round text-xs text-gray-500">chevron_right</span>
+                </a>
+
+                <a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+                    href="visa.html">
+                    <span class="material-icons-round mr-3">assignment_ind</span>
+                    Visa
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-700">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded bg-gray-600 flex items-center justify-center text-xs font-bold">U</div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">User</p>
+                    </div>
+                    <button type="button" class="ml-auto text-gray-400 hover:text-white">
+                        <span class="material-icons-round">unfold_more</span>
+                    </button>
                 </div>
-              </div>
             </div>
+        </aside>
 
-            <!-- Passport Breakdown Stacked Bar -->
-            <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Passport Status Breakdown</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">62 Total</span>
-              </div>
-              <svg viewBox="0 0 400 18" class="w-full h-4" role="img" aria-label="Stacked bar: 45 Submitted, 12 Collected, 5 Due">
-                <!-- 45/62 = 72.6% = 290px; 12/62 = 19.4% = 78px; 5/62 = 8.0% = 32px -->
-                <rect x="0" y="2" width="290" height="14" rx="3" fill="#00B140"></rect>
-                <rect x="292" y="2" width="76" height="14" rx="3" fill="#2563EB"></rect>
-                <rect x="370" y="2" width="30" height="14" rx="3" fill="#E42C2A"></rect>
-              </svg>
-              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary dark:text-dark-primary tabular-nums">Submitted: 45 (72.6%)</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary dark:text-dark-secondary tabular-nums">Collected: 12 (19.4%)</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error tabular-nums">Due: 5 (8.0%)</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Journey-wise Wandana Schedule Overview -->
-        <section aria-label="Journey-wise Counts" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-md">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Journey-wise Counts</h2>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wandana Schedule Overview</span>
-          </div>
-
-          <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-stretch">
-            <!-- Quarter 01 -->
-            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="w-9 h-9 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary inline-flex items-center justify-center">
-                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_note</span>
-                  </span>
-                  <div>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Quarter 01</h3>
-                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dambadiwa Schedule</p>
-                  </div>
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+            <header class="bg-primary shadow-md z-10 shrink-0">
+                <div class="px-6 py-4 flex items-center justify-between relative">
+                    <button id="mobile-menu-btn" type="button" class="md:hidden text-white mr-4" aria-label="Open Menu">
+                        <span class="material-icons-round">menu</span>
+                    </button>
+                    <h1 class="text-2xl font-semibold text-white text-center w-full md:w-auto mx-auto md:mx-0">
+                        Dashboard
+                    </h1>
+                    <button type="button" aria-label="Toggle Dark Mode"
+                        class="p-2 rounded-full hover:bg-white/20 text-white transition-colors absolute right-4"
+                        onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-icons-round block dark:hidden">dark_mode</span>
+                        <span class="material-icons-round hidden dark:block">light_mode</span>
+                    </button>
                 </div>
-                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">450 Pilgrims</span>
-                </span>
-              </div>
+            </header>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
-                <!-- 2026 Feb 01 -->
-                <article data-dest="dambadiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 February 01</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IN</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">80</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">70</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">10</span></div>
-                  </div>
-                </article>
+            <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+                <!-- Breadcrumb + Destination Pills -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <nav class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                        <a class="hover:text-primary transition-colors" href="dashboard.html">
+                            <span class="material-icons-round text-base align-middle">home</span>
+                        </a>
+                        <span class="mx-2">/</span>
+                        <span class="font-medium text-primary">Dashboard</span>
+                    </nav>
 
-                <!-- 2026 Feb 02 -->
-                <article data-dest="dambadiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 February 02</span>
-                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-gutter-sm py-gutter-xs rounded-sm bg-brand-green text-on-brand-green">
-                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">FULL</span>
-                    </span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">120</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">120</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">0</span></div>
-                  </div>
-                </article>
-
-                <!-- 2026 Mar 01 -->
-                <article data-dest="dambadiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 March 01</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IN</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">120</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">55</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">65</span></div>
-                  </div>
-                </article>
-
-                <!-- 2026 Mar 02 -->
-                <article data-dest="dambadiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 March 02</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IN</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">120</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">10</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">110</span></div>
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            <!-- Quarter 02 -->
-            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="w-9 h-9 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary inline-flex items-center justify-center">
-                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_note</span>
-                  </span>
-                  <div>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Quarter 02</h3>
-                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lakdiwa &amp; Dambadiwa</p>
-                  </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-filter="all"
+                            class="filter-pill px-4 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white shadow-sm transition-colors">
+                            All Destinations
+                        </button>
+                        <button type="button" data-filter="dambadiwa"
+                            class="filter-pill px-4 py-1.5 rounded-lg text-xs font-semibold bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-primary transition-colors">
+                            Dambadiwa
+                        </button>
+                        <button type="button" data-filter="lakdiwa"
+                            class="filter-pill px-4 py-1.5 rounded-lg text-xs font-semibold bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-primary transition-colors">
+                            Lakdiwa
+                        </button>
+                    </div>
                 </div>
-                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">280 Pilgrims</span>
-                </span>
-              </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
-                <!-- 2026 Jun 01 -->
-                <article data-dest="lakdiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 June 01</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LK</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">40</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">20</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">20</span></div>
-                  </div>
-                </article>
+                <!-- Top KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center justify-center">
+                        <span class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Total Pilgrims</span>
+                        <span id="kpi-total-pilgrims" class="text-4xl font-extrabold text-gray-800 dark:text-white tabular-nums">711</span>
+                        <div class="mt-3 flex items-center gap-4 text-xs font-semibold">
+                            <span id="kpi-male" class="text-blue-600 dark:text-blue-400">119 Male</span>
+                            <span id="kpi-female" class="text-pink-500 dark:text-pink-400">592 Female</span>
+                        </div>
+                    </div>
 
-                <!-- 2026 Jun 02 -->
-                <article data-dest="lakdiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 June 02</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LK</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">40</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">5</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">35</span></div>
-                  </div>
-                </article>
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center justify-center">
+                        <span class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Passports</span>
+                        <span class="text-4xl font-extrabold text-secondary dark:text-blue-400 tabular-nums">62</span>
+                        <div class="mt-3 flex items-center gap-3 text-xs font-semibold">
+                            <span class="text-green-600 dark:text-green-400">45 Sub</span>
+                            <span class="text-blue-600 dark:text-blue-400">12 Col</span>
+                            <span class="text-red-600 dark:text-red-400">5 Due</span>
+                        </div>
+                    </div>
 
-                <!-- 2026 Aug 01 -->
-                <article data-dest="dambadiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 August 01</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IN</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">120</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">20</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">100</span></div>
-                  </div>
-                </article>
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center justify-center">
+                        <span class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">2026 Capacity</span>
+                        <span class="text-4xl font-extrabold text-primary tabular-nums">730</span>
+                        <div class="mt-3 flex items-center gap-4 text-xs font-semibold text-gray-500 dark:text-gray-400">
+                            <span class="text-green-600 dark:text-green-400">Q1: 450</span>
+                            <span>Q2: 280</span>
+                        </div>
+                    </div>
 
-                <!-- 2026 Sep 01 -->
-                <article data-dest="dambadiwa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="journey-card h-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">2026 September 01</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IN</span>
-                  </div>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated:</span><span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">120</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Filled for now:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">1</span></div>
-                    <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining:</span><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-warning dark:text-dark-warning tabular-nums">119</span></div>
-                  </div>
-                </article>
-              </div>
+                    <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center justify-center">
+                        <span class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Due Passports</span>
+                        <span class="text-4xl font-extrabold text-red-600 dark:text-red-400 tabular-nums">5</span>
+                        <a href="#due-passports" class="mt-3 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">
+                            3–10 days overdue
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Analytics Row -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <div class="xl:col-span-7 bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Wandana Seat Fill Rate</h2>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Filled vs. Remaining seats across 2026 departures</p>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs font-medium text-gray-600 dark:text-gray-300">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-sm bg-primary inline-block"></span>
+                                    Filled (325)
+                                </span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-sm bg-orange-500 inline-block"></span>
+                                    Remaining (405)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="w-full overflow-x-auto">
+                            <svg viewBox="0 0 640 205" class="w-full h-auto min-w-[480px]" role="img" aria-label="Seat fill rate chart">
+                                <line x1="40" y1="20" x2="620" y2="20" class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="4 4"></line>
+                                <line x1="40" y1="60" x2="620" y2="60" class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="4 4"></line>
+                                <line x1="40" y1="100" x2="620" y2="100" class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="4 4"></line>
+                                <line x1="40" y1="140" x2="620" y2="140" class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="4 4"></line>
+                                <line x1="40" y1="180" x2="620" y2="180" class="stroke-gray-300 dark:stroke-gray-600"></line>
+
+                                <text x="32" y="24" text-anchor="end" class="fill-gray-500 dark:fill-gray-400" font-size="11">120</text>
+                                <text x="32" y="64" text-anchor="end" class="fill-gray-500 dark:fill-gray-400" font-size="11">90</text>
+                                <text x="32" y="104" text-anchor="end" class="fill-gray-500 dark:fill-gray-400" font-size="11">60</text>
+                                <text x="32" y="144" text-anchor="end" class="fill-gray-500 dark:fill-gray-400" font-size="11">30</text>
+                                <text x="32" y="184" text-anchor="end" class="fill-gray-500 dark:fill-gray-400" font-size="11">0</text>
+
+                                <rect x="62" y="86.7" width="32" height="93.3" rx="4" fill="#00b050"></rect>
+                                <rect x="62" y="73.3" width="32" height="13.4" rx="4" fill="#f97316"></rect>
+                                <text x="78" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Feb 01</text>
+
+                                <rect x="134" y="20" width="32" height="160" rx="4" fill="#00b050"></rect>
+                                <text x="150" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Feb 02</text>
+
+                                <rect x="206" y="106.7" width="32" height="73.3" rx="4" fill="#00b050"></rect>
+                                <rect x="206" y="20" width="32" height="86.7" rx="4" fill="#f97316"></rect>
+                                <text x="222" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Mar 01</text>
+
+                                <rect x="278" y="166.7" width="32" height="13.3" rx="4" fill="#00b050"></rect>
+                                <rect x="278" y="20" width="32" height="146.7" rx="4" fill="#f97316"></rect>
+                                <text x="294" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Mar 02</text>
+
+                                <rect x="350" y="153.3" width="32" height="26.7" rx="4" fill="#00b050"></rect>
+                                <rect x="350" y="126.7" width="32" height="26.6" rx="4" fill="#f97316"></rect>
+                                <text x="366" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Jun 01</text>
+
+                                <rect x="422" y="173.3" width="32" height="6.7" rx="3" fill="#00b050"></rect>
+                                <rect x="422" y="126.7" width="32" height="46.6" rx="4" fill="#f97316"></rect>
+                                <text x="438" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Jun 02</text>
+
+                                <rect x="494" y="153.3" width="32" height="26.7" rx="4" fill="#00b050"></rect>
+                                <rect x="494" y="20" width="32" height="133.3" rx="4" fill="#f97316"></rect>
+                                <text x="510" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Aug 01</text>
+
+                                <rect x="566" y="178" width="32" height="2" rx="1" fill="#00b050"></rect>
+                                <rect x="566" y="20" width="32" height="158" rx="4" fill="#f97316"></rect>
+                                <text x="582" y="198" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="11">Sep 01</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="xl:col-span-5 bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm flex flex-col justify-between gap-5">
+                        <div class="flex items-center gap-5">
+                            <svg viewBox="0 0 120 120" class="w-24 h-24 shrink-0" role="img" aria-label="Gender ratio donut">
+                                <circle cx="60" cy="60" r="44" fill="none" class="stroke-gray-200 dark:stroke-gray-700" stroke-width="14"></circle>
+                                <circle cx="60" cy="60" r="44" fill="none" stroke="#ec4899" stroke-width="14" stroke-dasharray="230.3 276.5" transform="rotate(-90 60 60)"></circle>
+                                <circle cx="60" cy="60" r="44" fill="none" stroke="#2563eb" stroke-width="14" stroke-dasharray="46.2 276.5" stroke-dashoffset="-230.3" transform="rotate(-90 60 60)"></circle>
+                                <text x="60" y="58" text-anchor="middle" class="fill-gray-900 dark:fill-white" font-size="18" font-weight="700">711</text>
+                                <text x="60" y="73" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="10">Total</text>
+                            </svg>
+                            <div class="flex-1 space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Female</span>
+                                    <span class="font-semibold text-pink-500">592 (83.3%)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600 dark:text-gray-300">Male</span>
+                                    <span class="font-semibold text-blue-600 dark:text-blue-400">119 (16.7%)</span>
+                                </div>
+                                <div class="flex justify-between pt-2 border-t border-gray-100 dark:border-gray-700 text-xs">
+                                    <span class="text-gray-500 dark:text-gray-400">IN / LK</span>
+                                    <span class="font-semibold text-primary">690 / 21</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100 dark:border-gray-700 space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-gray-700 dark:text-gray-200">Passport Status (62)</span>
+                                <span class="text-gray-500 dark:text-gray-400">45 Sub · 12 Col · 5 Due</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full overflow-hidden flex bg-gray-200 dark:bg-gray-700">
+                                <div class="bg-primary" style="width: 72.6%"></div>
+                                <div class="bg-blue-600" style="width: 19.4%"></div>
+                                <div class="bg-red-500" style="width: 8%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Journey-wise Counts (Matching allfollowers.html Quarter Strips) -->
+                <div class="space-y-4">
+                    <h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200">Journey-wise Counts</h2>
+                    <div class="flex overflow-x-auto pb-4 space-x-4 scrollbar-hide">
+                        <!-- Quarter 01 -->
+                        <div class="flex-shrink-0 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-900/50 backdrop-blur-md shadow-sm">
+                            <div class="flex items-center justify-between mb-6 gap-6">
+                                <div class="flex items-center space-x-3">
+                                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-sm">
+                                        <span class="material-icons-round text-base">event_note</span>
+                                    </span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Quarter 01</h3>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Wandana Schedule Overview</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs uppercase tracking-wide text-gray-400">Total</p>
+                                    <span class="inline-block mt-1 text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">450 Pilgrims</span>
+                                </div>
+                            </div>
+
+                            <div class="flex space-x-5">
+                                <div data-dest="dambadiwa" data-quarter="q1" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 February 01</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/in.png" alt="India" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">80</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">70</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">10</span>
+                                    </div>
+                                </div>
+
+                                <div data-dest="dambadiwa" data-quarter="q1" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 February 02</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/in.png" alt="India" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">120</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">120</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">0</span>
+                                    </div>
+                                </div>
+
+                                <div data-dest="dambadiwa" data-quarter="q1" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 March 01</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/in.png" alt="India" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">120</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">55</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">65</span>
+                                    </div>
+                                </div>
+
+                                <div data-dest="dambadiwa" data-quarter="q1" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 March 02</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/in.png" alt="India" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">120</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">10</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">110</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quarter 02 -->
+                        <div class="flex-shrink-0 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-900/50 backdrop-blur-md shadow-sm">
+                            <div class="flex items-center justify-between mb-6 gap-6">
+                                <div class="flex items-center space-x-3">
+                                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-sm">
+                                        <span class="material-icons-round text-base">event_note</span>
+                                    </span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Quarter 02</h3>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Wandana Schedule Overview</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs uppercase tracking-wide text-gray-400">Total</p>
+                                    <span class="inline-block mt-1 text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">280 Pilgrims</span>
+                                </div>
+                            </div>
+
+                            <div class="flex space-x-4">
+                                <div data-dest="lakdiwa" data-quarter="q2" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 June 01</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/lk.png" alt="Sri Lanka" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">40</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">20</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">20</span>
+                                    </div>
+                                </div>
+
+                                <div data-dest="dambadiwa" data-quarter="q2" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 August 01</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/in.png" alt="India" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">120</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">20</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">100</span>
+                                    </div>
+                                </div>
+
+                                <div data-dest="dambadiwa" data-quarter="q2" data-year="2026" class="journey-card min-w-[280px] bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 shadow-sm hover:shadow-md transition duration-200 flex-shrink-0">
+                                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">
+                                        <span class="font-semibold text-primary text-base">2026 September 01</span>
+                                        <img src="https://flagpedia.net/data/flags/h80/in.png" alt="India" class="w-7 h-5 rounded-sm object-cover border border-gray-200 dark:border-gray-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                                        <span class="text-gray-500 dark:text-gray-400">Estimated:</span>
+                                        <span class="font-medium text-right text-gray-800 dark:text-white">120</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Filled for now:</span>
+                                        <span class="font-medium text-right text-green-600 dark:text-green-400">1</span>
+                                        <span class="text-gray-500 dark:text-gray-400">Remaining:</span>
+                                        <span class="font-medium text-right text-orange-500 dark:text-orange-400">119</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar (Matching allfollowers.html) -->
+                <div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg shadow border border-gray-100 dark:border-gray-700 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label for="filter-year" class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Select Year</label>
+                            <select id="filter-year" class="block w-full pl-3 pr-10 py-2 text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-primary focus:border-primary rounded-md shadow-sm">
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="filter-quarter" class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Quarter</label>
+                            <select id="filter-quarter" class="block w-full pl-3 pr-10 py-2 text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-primary focus:border-primary rounded-md shadow-sm">
+                                <option value="all">All Quarters</option>
+                                <option value="q1">Quarter 1</option>
+                                <option value="q2">Quarter 2</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="filter-journey" class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Journey</label>
+                            <select id="filter-journey" class="block w-full pl-3 pr-10 py-2 text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-primary focus:border-primary rounded-md shadow-sm">
+                                <option value="all">Choose...</option>
+                                <option value="2026 February 01">2026 February 01</option>
+                                <option value="2026 February 02">2026 February 02</option>
+                                <option value="2026 March 01">2026 March 01</option>
+                                <option value="2026 March 02">2026 March 02</option>
+                                <option value="2026 June 01">2026 June 01</option>
+                                <option value="2026 August 01">2026 August 01</option>
+                                <option value="2026 September 01">2026 September 01</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="search-due" class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Search Overdue</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="material-icons-round text-gray-400 text-sm">search</span>
+                                </span>
+                                <input id="search-due" type="text" placeholder="Search Reg No or Name..."
+                                    class="block w-full pl-10 pr-3 py-2 text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-primary focus:border-primary shadow-sm" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Due Passports Table -->
+                <div id="due-passports" class="bg-surface-light dark:bg-surface-dark rounded-lg shadow overflow-hidden border border-gray-100 dark:border-gray-700">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+                            <h2 class="text-base font-semibold text-gray-900 dark:text-white">Due Passports</h2>
+                        </div>
+                        <span class="text-xs text-gray-500 dark:text-gray-400">Showing 4 of 5 overdue</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-secondary text-white text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold whitespace-nowrap">Due Count</th>
+                                    <th class="px-4 py-3 font-semibold whitespace-nowrap">Reg No</th>
+                                    <th class="px-4 py-3 font-semibold whitespace-nowrap">Name</th>
+                                    <th class="px-4 py-3 font-semibold whitespace-nowrap">Journey</th>
+                                    <th class="px-4 py-3 font-semibold whitespace-nowrap text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="due-passports-body" class="divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-4 py-3 whitespace-nowrap font-bold text-red-600 dark:text-red-400">03 days</td>
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 002</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-900 dark:text-white">Aththili Godage Irosha Ushanthi</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">February 02</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right">
+                                        <button type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors">
+                                            Collect
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-4 py-3 whitespace-nowrap font-bold text-red-600 dark:text-red-400">05 days</td>
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 003</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-900 dark:text-white">Wikrama Kaluthotahewage Thanuja Lalani</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">February 02</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right">
+                                        <button type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors">
+                                            Collect
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-4 py-3 whitespace-nowrap font-bold text-red-600 dark:text-red-400">07 days</td>
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 015</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-900 dark:text-white">Kasthuriarachchige Nilmini Kasthuriarachchi</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">February 02</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right">
+                                        <button type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors">
+                                            Collect
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-4 py-3 whitespace-nowrap font-bold text-red-600 dark:text-red-400">10 days</td>
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 021</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-900 dark:text-white">Ethugal Pedi Dhurayalage Padmini Siriyalatha</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">February 02</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right">
+                                        <button type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors">
+                                            Collect
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-          </div>
-        </section>
-
-        <!-- Bottom Operational Section: Due Passports Table -->
-        <section id="due-passports" aria-label="Due Passports" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-sm">
-              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Overdue passports" class="inline-block w-2.5 h-2.5 rounded-full bg-light-error dark:bg-dark-error"></span>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Due Passports</h2>
-            </div>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 4 of 5 overdue</span>
-          </div>
-
-          <div class="w-full overflow-x-auto">
-            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-light-surface-container-high dark:bg-dark-surface-container-high border-b border-light-outline-variant dark:border-dark-outline-variant">
-                  <tr>
-                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-error dark:text-dark-error">DUE COUNT</span></th>
-                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-error dark:text-dark-error">REG NO</span></th>
-                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-error dark:text-dark-error">NAME</span></th>
-                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-error dark:text-dark-error">JOURNEY</span></th>
-                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-error dark:text-dark-error">ACTION</span></th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
-                  <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error dark:text-dark-error tabular-nums">03 days</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">FEB2 - 002</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Aththili Godage Irosha Ushanthi</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">February 02</span></td>
-                    <td class="px-gutter-md py-gutter-sm text-right">
-                      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-brand-blue text-on-brand-blue hover:opacity-90">
-                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collect</span>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error dark:text-dark-error tabular-nums">05 days</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">FEB2 - 003</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Wikrama Kaluthotahewage Thanuja Lalani</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">February 02</span></td>
-                    <td class="px-gutter-md py-gutter-sm text-right">
-                      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-brand-blue text-on-brand-blue hover:opacity-90">
-                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collect</span>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error dark:text-dark-error tabular-nums">07 days</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">FEB2 - 015</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Kasthuriarachchige Nilmini Kasthuriarachchi</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">February 02</span></td>
-                    <td class="px-gutter-md py-gutter-sm text-right">
-                      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-brand-blue text-on-brand-blue hover:opacity-90">
-                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collect</span>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error dark:text-dark-error tabular-nums">10 days</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">FEB2 - 021</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Ethugal Pedi Dhurayalage Padmini Siriyalatha</span></td>
-                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">February 02</span></td>
-                    <td class="px-gutter-md py-gutter-sm text-right">
-                      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-brand-blue text-on-brand-blue hover:opacity-90">
-                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collect</span>
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      </main>
+        </main>
     </div>
-  </div>
 
-  <script>
-    (function () {
-      var html = document.documentElement;
-      var themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          html.classList.toggle('dark');
-        });
-      }
+    <script>
+        (function () {
+            var sidebar = document.getElementById('sidebar');
+            var backdrop = document.getElementById('sidebar-backdrop');
+            var openBtn = document.getElementById('mobile-menu-btn');
+            var closeBtn = document.getElementById('mobile-close-btn');
 
-      var pills = document.querySelectorAll('.filter-pill');
-      var cards = document.querySelectorAll('.journey-card');
-      var totalEl = document.getElementById('kpi-total-pilgrims');
-      var maleEl = document.getElementById('kpi-male');
-      var femaleEl = document.getElementById('kpi-female');
+            function setSidebar(open) {
+                sidebar.classList.toggle('-translate-x-full', !open);
+                backdrop.classList.toggle('hidden', !open);
+            }
 
-      var stats = {
-        all: { total: '711', male: '119 Male', female: '592 Female' },
-        dambadiwa: { total: '690', male: '110 Male', female: '580 Female' },
-        lakdiwa: { total: '21', male: '9 Male', female: '12 Female' }
-      };
+            if (openBtn) openBtn.addEventListener('click', function () { setSidebar(true); });
+            if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
+            if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
 
-      pills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          var filter = pill.getAttribute('data-filter');
-          pills.forEach(function (p) {
-            p.classList.remove('bg-brand-green', 'text-on-brand-green');
-            p.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
-          });
-          pill.classList.add('bg-brand-green', 'text-on-brand-green');
-          pill.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+            var pills = document.querySelectorAll('.filter-pill');
+            var cards = document.querySelectorAll('.journey-card');
+            var quarterSelect = document.getElementById('filter-quarter');
+            var journeySelect = document.getElementById('filter-journey');
+            var totalEl = document.getElementById('kpi-total-pilgrims');
+            var maleEl = document.getElementById('kpi-male');
+            var femaleEl = document.getElementById('kpi-female');
+            var activeDest = 'all';
 
-          cards.forEach(function (card) {
-            var dest = card.getAttribute('data-dest');
-            card.hidden = filter !== 'all' && dest !== filter;
-          });
+            var stats = {
+                all: { total: '711', male: '119 Male', female: '592 Female' },
+                dambadiwa: { total: '690', male: '110 Male', female: '580 Female' },
+                lakdiwa: { total: '21', male: '9 Male', female: '12 Female' }
+            };
 
-          if (stats[filter]) {
-            totalEl.textContent = stats[filter].total;
-            maleEl.textContent = stats[filter].male;
-            femaleEl.textContent = stats[filter].female;
-          }
-        });
-      });
-    })();
-  </script>
+            function applyFilters() {
+                var q = quarterSelect ? quarterSelect.value : 'all';
+                var j = journeySelect ? journeySelect.value : 'all';
 
+                cards.forEach(function (card) {
+                    var dest = card.getAttribute('data-dest');
+                    var quarter = card.getAttribute('data-quarter');
+                    var title = card.querySelector('.text-base').textContent.trim();
 
-</body></html>
+                    var matchDest = activeDest === 'all' || dest === activeDest;
+                    var matchQuarter = q === 'all' || quarter === q;
+                    var matchJourney = j === 'all' || title === j;
+
+                    card.hidden = !(matchDest && matchQuarter && matchJourney);
+                });
+
+                if (stats[activeDest]) {
+                    totalEl.textContent = stats[activeDest].total;
+                    maleEl.textContent = stats[activeDest].male;
+                    femaleEl.textContent = stats[activeDest].female;
+                }
+            }
+
+            pills.forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    activeDest = pill.getAttribute('data-filter');
+                    pills.forEach(function (p) {
+                        p.className = 'filter-pill px-4 py-1.5 rounded-lg text-xs font-semibold bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-primary transition-colors';
+                    });
+                    pill.className = 'filter-pill px-4 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white shadow-sm transition-colors';
+                    applyFilters();
+                });
+            });
+
+            if (quarterSelect) quarterSelect.addEventListener('change', applyFilters);
+            if (journeySelect) journeySelect.addEventListener('change', applyFilters);
+
+            var searchInput = document.getElementById('search-due');
+            var rows = document.querySelectorAll('#due-passports-body tr');
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    var term = searchInput.value.trim().toLowerCase();
+                    rows.forEach(function (row) {
+                        row.hidden = term !== '' && row.textContent.toLowerCase().indexOf(term) === -1;
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
