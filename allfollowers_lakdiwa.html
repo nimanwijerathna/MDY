@@ -701,9 +701,12 @@
                         const phoneNumbers = [mobileCell.textContent.trim(), mobileTwoCell.textContent.trim()];
                         const phoneList = document.createElement("div");
                         phoneList.className = "flex flex-col gap-0.5 text-gray-700 dark:text-gray-300";
-                        phoneNumbers.forEach((number) => {
+                        phoneNumbers.forEach((number, index) => {
                             const phone = document.createElement("span");
                             phone.textContent = number;
+                            if (index === 1) {
+                                phone.className = "text-green-600 dark:text-green-400";
+                            }
                             phoneList.append(phone);
                         });
                         mobileCell.replaceChildren(phoneList);
@@ -763,7 +766,7 @@
                 const statusButton = event.target.closest("[data-document-status]");
                 if (statusButton) {
                     const available = statusButton.dataset.documentStatus === "Available";
-                    const documentNames = { BC: "Birth Certificate (BC)", ID: "National Identity Card (NIC)", PP: "Passport", Passport: "Passport", Agreement: "Participation Agreement" };
+                    const documentNames = { BC: "Birth Certificate (BC)", ID: "National Identity Card (NIC)", PP: "Passport", Passport: "Passport", Agreement: "Agreement" };
                     const name = documentNames[statusButton.dataset.documentName] || statusButton.dataset.documentName;
                     document.getElementById("document-dialog-title").textContent = name;
                     document.getElementById("document-dialog-record").textContent = `${getRecordText(statusButton.closest("tr"), "Reg No")} · ${getRecordText(statusButton.closest("tr"), "Name")}`;
@@ -812,6 +815,7 @@
             });
         })();
     </script>
+<script src="mdy-layout.js"></script>
 </body>
 
 </html>

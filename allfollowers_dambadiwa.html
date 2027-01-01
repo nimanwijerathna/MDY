@@ -535,7 +535,7 @@
                                         <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Reg No</th>
                                         <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Name</th>
                                         <th scope="col" class="px-2 py-3.5 font-semibold whitespace-nowrap">NIC</th>
-                                        <th scope="col" class="px-2 py-3.5 font-semibold whitespace-nowrap">Passport No.</th>
+                                        <th scope="col" class="px-2 py-3.5 font-semibold whitespace-nowrap">PP Number</th>
                                         <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Mobile</th>
                                         <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Payment</th>
                                         <th scope="col" class="px-3 py-3.5 font-semibold whitespace-nowrap text-center">
@@ -565,7 +565,7 @@
                                         <td
                                             class="px-2 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-white">
                                             User1</td>
-                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">199012345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">Nic1</td>
                                         <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N1234567</td>
                                         <td class="px-2 py-3 whitespace-nowrap">
                                             <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
@@ -620,7 +620,7 @@
                                         <td
                                             class="px-2 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-white">
                                             User2</td>
-                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">200012345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">Nic2</td>
                                         <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N2345678</td>
                                         <td class="px-2 py-3 whitespace-nowrap">
                                             <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
@@ -689,7 +689,7 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">199512345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">Nic3</td>
                                         <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N3456789</td>
                                         <td class="px-2 py-3 whitespace-nowrap">
                                             <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
@@ -743,7 +743,7 @@
                                         <td
                                             class="px-2 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-white">
                                             User4</td>
-                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">200112345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">Nic4</td>
                                         <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N4567890</td>
                                         <td class="px-2 py-3 whitespace-nowrap">
                                             <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
@@ -911,7 +911,7 @@
                 const statusButton = event.target.closest("[data-document-status]");
                 if (statusButton) {
                     const available = statusButton.dataset.documentStatus === "Available";
-                    const documentNames = { BC: "Birth Certificate (BC)", ID: "National Identity Card (NIC)", PP: "Passport", Passport: "Passport", Agreement: "Participation Agreement" };
+                    const documentNames = { BC: "Birth Certificate (BC)", ID: "National Identity Card (NIC)", PP: "Passport", Passport: "Passport", Agreement: "Agreement" };
                     const name = documentNames[statusButton.dataset.documentName] || statusButton.dataset.documentName;
                     document.getElementById("document-dialog-title").textContent = name;
                     document.getElementById("document-dialog-record").textContent = `${getRecordText(statusButton.closest("tr"), "Reg No")} · ${getRecordText(statusButton.closest("tr"), "Name")}`;
@@ -960,6 +960,7 @@
             });
         })();
     </script>
+<script src="mdy-layout.js"></script>
 </body>
 
 </html>

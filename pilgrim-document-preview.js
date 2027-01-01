@@ -2,7 +2,8 @@
     const previewImages = {
         "Birth Certificate (BC)": "https://website-assets.studocu.com/img/document_thumbnails/5635b6e7e92cd90d465f49f0e30aed93/thumb_1200_1719.png",
         "National Identity Card (NIC)": "https://imgv2-1-f.scribdassets.com/img/document/933855650/original/8cb3936e96/1?v=1",
-        Passport: "https://imgv2-2-f.scribdassets.com/img/document/1016434950/original/bc7de6a3b8/1?v=1"
+        Passport: "https://imgv2-2-f.scribdassets.com/img/document/1016434950/original/bc7de6a3b8/1?v=1",
+        "Agreement": "https://images.sampletemplates.com/wp-content/uploads/2017/02/19042051/Sample-Agreement-Contract.jpg"
     };
     window.renderPilgrimDocumentPreview = (row, documentName, available) => {
         const container = document.getElementById("document-preview-content");
@@ -40,19 +41,6 @@
             imageFrame.append(image, fallback);
             body.append(imageFrame);
         }
-        if (documentName === "Participation Agreement") {
-            const agreement = document.createElement("article");
-            agreement.className = "mx-auto max-w-lg rounded-lg border border-gray-200 bg-white px-6 py-8 text-gray-800 shadow-inner dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100";
-            const agreementTitle = document.createElement("h4");
-            agreementTitle.className = "text-center text-lg font-semibold uppercase tracking-wide";
-            agreementTitle.textContent = "Pilgrim Participation Agreement";
-            const agreementText = document.createElement("p");
-            agreementText.className = "mt-6 text-sm leading-7";
-            agreementText.textContent = "I agree to follow the pilgrimage schedule and the instructions provided by the journey organizers.";
-            agreement.append(agreementTitle, agreementText);
-            body.append(agreement);
-        }
-
         preview.append(body);
         container.append(preview);
     };
