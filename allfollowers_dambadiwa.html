@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="icon" type="image/x-icon" href="https://mahameghadharmayathra.lk/resources/mahamegha-logo.png">
+    <script src="pilgrim-document-preview.js"></script>
     <script>
         tailwind.config = {
             darkMode: "class",
@@ -34,6 +35,36 @@
     <style>
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
+        }
+        .pilgrim-table th,
+        .pilgrim-table td {
+            padding: 0.7rem 0.55rem;
+            vertical-align: middle;
+        }
+        .pilgrim-table th {
+            white-space: nowrap;
+        }
+        .pilgrim-table tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+        .pilgrim-table tbody tr:nth-child(even) {
+            background-color: rgba(249, 250, 251, 0.7);
+        }
+        .dark .pilgrim-table tbody tr:nth-child(odd) {
+            background-color: #1e293b;
+        }
+        .dark .pilgrim-table tbody tr:nth-child(even) {
+            background-color: rgba(31, 41, 55, 0.4);
+        }
+        .pilgrim-table tbody tr:hover {
+            background-color: #eff6ff;
+        }
+        .dark .pilgrim-table tbody tr:hover {
+            background-color: rgba(55, 65, 81, 0.7);
+        }
+        .pilgrim-dialog::backdrop {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
         }
     </style>
 </head>
@@ -494,351 +525,292 @@
                         </div>
                     </div>
                     <div
-                        class="bg-surface-light dark:bg-surface-dark rounded-lg shadow overflow-hidden border border-gray-100 dark:border-gray-700">
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
+                            <table class="pilgrim-table w-full min-w-[1320px] text-left border-collapse">
+                                <caption class="sr-only">Pilgrim registration records</caption>
                                 <thead class="bg-secondary text-white text-xs uppercase tracking-wider">
                                     <tr>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap w-32">Actions</th>
-                                        <th class="px-4 py-3 font-semibold w-16">Image</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Reg No</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Name</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Passport</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">NIC</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Address</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Mobile</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Mobile 2</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Payment</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap text-center">BC</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap text-center">ID</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap text-center">Passport </th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap text-center">Agreement                                    </th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap">Reg Date</th>
-                                        <th class="px-4 py-3 font-semibold whitespace-nowrap text-center w-16"></th>
+                                        <th scope="col" class="px-4 py-3.5 font-semibold text-center">Image</th>
+                                        <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Reg No</th>
+                                        <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Name</th>
+                                        <th scope="col" class="px-2 py-3.5 font-semibold whitespace-nowrap">NIC</th>
+                                        <th scope="col" class="px-2 py-3.5 font-semibold whitespace-nowrap">Passport No.</th>
+                                        <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Mobile</th>
+                                        <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap">Payment</th>
+                                        <th scope="col" class="px-3 py-3.5 font-semibold whitespace-nowrap text-center">
+                                            BC</th>
+                                        <th scope="col" class="px-3 py-3.5 font-semibold whitespace-nowrap text-center">
+                                            ID</th>
+                                        <th scope="col" class="px-3 py-3.5 font-semibold whitespace-nowrap text-center">
+                                            PP</th>
+                                        <th scope="col" class="px-1 py-3.5 font-semibold whitespace-nowrap text-center">
+                                            Agreement</th>
+                                        <th scope="col" class="px-2 py-3.5 font-semibold whitespace-nowrap">Reg Date
+                                        </th>
+                                        <th scope="col" class="px-4 py-3.5 font-semibold whitespace-nowrap text-center">
+                                            Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-sm">
-                                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center space-x-2">
-                                                <button
-                                                    class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 p-1 rounded transition-colors"
-                                                    title="Edit">
-                                                    <span class="material-icons-round text-sm">edit</span>
-                                                </button>
-                                                <button
-                                                    class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                    title="Download PDF">
-                                                    <span class="material-icons-round text-sm">picture_as_pdf</span>
-                                                </button>
+                                    <tr
+                                        class="odd:bg-white even:bg-gray-50/70 dark:odd:bg-surface-dark dark:even:bg-gray-800/40 hover:bg-blue-50/60 dark:hover:bg-gray-700/60 transition-colors">
+                                        <td class="px-1.5 py-3 text-center">
+                                            <img src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
+                                                alt="User1 profile"
+                                                class="h-10 w-10 mx-auto rounded-full object-cover ring-2 ring-gray-200 dark:ring-gray-600">
+                                        </td>
+                                        <td class="px-2 py-3 whitespace-nowrap font-semibold text-primary">FEB2 - 027
+                                        </td>
+                                        <td
+                                            class="px-2 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-white">
+                                            User1</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">199012345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N1234567</td>
+                                        <td class="px-2 py-3 whitespace-nowrap">
+                                            <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
+                                                <span>0701112222</span>
+                                                <span class="text-green-600 dark:text-green-400">0723334444</span>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div
-                                                class="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                                <img src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
-                                                    alt="Pilgrim profile image" class="h-full w-full object-cover">
+                                        <td class="px-1.5 py-3 whitespace-nowrap">
+                                            <span
+                                                class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-300">Completed</span>
+                                        </td>
+                                        <td class="px-1.5 py-3 text-center" title="Available"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Available"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Missing"><span
+                                                class="material-icons-round text-lg text-red-500"
+                                                aria-label="Missing">cancel</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Available"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available">check_circle</span></td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                                            2025-12-07</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-center">
+                                            <div class="inline-flex items-center justify-center gap-1">
+                                                <button type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30"
+                                                    title="Download PDF" aria-label="Download PDF for FEB2 - 027"><span
+                                                        class="material-icons-round text-lg">picture_as_pdf</span></button>
+                                                <button type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                                    title="Edit" aria-label="Edit FEB2 - 027"><span
+                                                        class="material-icons-round text-lg">edit</span></button>
+                                                <button type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700"
+                                                    title="Delete" aria-label="Delete FEB2 - 027"><span
+                                                        class="material-icons-round text-lg">delete</span></button>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 027
+                                    </tr>
+                                    <tr
+                                        class="odd:bg-white even:bg-gray-50/70 dark:odd:bg-surface-dark dark:even:bg-gray-800/40 hover:bg-blue-50/60 dark:hover:bg-gray-700/60 transition-colors">
+                                        <td class="px-1.5 py-3 text-center">
+                                            <img src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
+                                                alt="User2 profile"
+                                                class="h-10 w-10 mx-auto rounded-full object-cover ring-2 ring-gray-200 dark:ring-gray-600">
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="text-sm font-medium text-gray-900 dark:text-white">User1</div>
+                                        <td class="px-2 py-3 whitespace-nowrap font-semibold text-primary">FEB2 - 028
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            P1234567
+                                        <td
+                                            class="px-2 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-white">
+                                            User2</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">200012345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N2345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap">
+                                            <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
+                                                <span>0701112222</span><span
+                                                    class="text-green-600 dark:text-green-400">0723334444</span>
+                                            </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            191012345678
+                                        <td class="px-1.5 py-3 whitespace-nowrap"><span
+                                                class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">125,000
+                                                pending</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Available"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Missing"><span
+                                                class="material-icons-round text-lg text-red-500"
+                                                aria-label="Missing">cancel</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Available"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center" title="Missing"><span
+                                                class="material-icons-round text-lg text-red-500"
+                                                aria-label="Missing">cancel</span></td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                                            2025-12-07</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-center">
+                                            <div class="inline-flex items-center justify-center gap-1">
+                                                <button type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30"
+                                                    title="Download PDF" aria-label="Download PDF for FEB2 - 028"><span
+                                                        class="material-icons-round text-lg">picture_as_pdf</span></button>
+                                                <button type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                                    title="Edit" aria-label="Edit FEB2 - 028"><span
+                                                        class="material-icons-round text-lg">edit</span></button>
+                                                <button type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700"
+                                                    title="Delete" aria-label="Delete FEB2 - 028"><span
+                                                        class="material-icons-round text-lg">delete</span></button>
+                                            </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            No 345/1/1, Colombo, Sri Lanka
+                                    </tr>
+                                    <tr
+                                        class="odd:bg-white even:bg-gray-50/70 dark:odd:bg-surface-dark dark:even:bg-gray-800/40 hover:bg-blue-50/60 dark:hover:bg-gray-700/60 transition-colors">
+                                        <td class="px-1.5 py-3 text-center"><img
+                                                src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
+                                                alt="User3 profile"
+                                                class="h-10 w-10 mx-auto rounded-full object-cover ring-2 ring-gray-200 dark:ring-gray-600">
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            0701112222
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            0723334444
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center gap-2">
+                                        <td class="px-2 py-3 whitespace-nowrap">
+                                            <div class="flex flex-col items-start gap-1">
+                                                <span class="font-semibold text-primary">FEB2 - 029</span>
                                                 <span
-                                                    class="font-bold text-green-600 dark:text-green-400">Completed</span>
+                                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                                                    <span  class="material-icons-round text-[14px]">flight_land</span>
+                                                    Australia
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-green-500">check_circle</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-green-500">check_circle</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-red-500">cancel</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-green-500">check_circle</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            2025-12-07
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <button
-                                                class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                title="Delete">
-                                                <span class="material-icons-round text-sm">delete</span>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center space-x-2">
-                                                <button
-                                                    class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 p-1 rounded transition-colors"
-                                                    title="Edit">
-                                                    <span class="material-icons-round text-sm">edit</span>
-                                                </button>
-                                                <button
-                                                    class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                    title="Download PDF">
-                                                    <span class="material-icons-round text-sm">picture_as_pdf</span>
-                                                </button>
-                                            </div>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div
-                                                class="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                                <img src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
-                                                    alt="Pilgrim profile image" class="h-full w-full object-cover">
-                                            </div>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 028
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="text-sm font-medium text-gray-900 dark:text-white">User2</div>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            P1234567
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            191012345678
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            No 345/1/1, Colombo, Sri Lanka
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            0712345678
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            0778901234
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center gap-2">
-                                                <span class="font-bold text-red-600 dark:text-red-400">125,000</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-green-500">check_circle</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-red-500">cancel</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-green-500">check_circle</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <span class="material-icons-round text-red-500">cancel</span>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            2025-12-07
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <button
-                                                class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                title="Delete">
-                                                <span class="material-icons-round text-sm">delete</span>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center space-x-2">
-                                                <button
-                                                    class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 p-1 rounded transition-colors"
-                                                    title="Edit">
-                                                    <span class="material-icons-round text-sm">edit</span>
-                                                </button>
-                                                <button
-                                                    class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                    title="Download PDF">
-                                                    <span class="material-icons-round text-sm">picture_as_pdf</span>
-                                                </button>
-                                            </div>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div
-                                                class="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                                <img src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
-                                                    alt="Pilgrim profile image" class="h-full w-full object-cover">
-                                            </div>
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 041</td>
 
-                                        <!-- Updated Name Column with Country Pill -->
-                                        <td class="px-4 py-3 whitespace-nowrap">
+                                        <!-- Updated Name Column -->
+                                        <td class="px-2 py-3 whitespace-nowrap">
                                             <div class="flex flex-col">
                                                 <div
-                                                    class="text-sm font-medium text-gray-900 dark:text-white flex items-center gap-2">
+                                                    class="text-sm font-medium text-gray-900 dark:text-white">
                                                     User3
-                                                    <!-- Abroad Badge -->
-                                                    <span
-                                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
-                                                        <span
-                                                            class="material-icons-round text-[14px]">flight_land</span>
-                                                        Australia
-                                                    </span>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            P1234567
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            191012345678
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            12 George Street, Sydney NSW 2000, Australia
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            0714561230</td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                                            0729876540</td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center gap-2">
-                                                <span
-                                                    class="font-bold text-green-600 dark:text-green-400">Completed</span>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">199512345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N3456789</td>
+                                        <td class="px-2 py-3 whitespace-nowrap">
+                                            <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
+                                                <span>0701112222</span><span
+                                                    class="text-green-600 dark:text-green-400">0723334444</span>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center"><span
-                                                class="material-icons-round text-green-500">check_circle</span></td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center"><span
-                                                class="material-icons-round text-green-500">check_circle</span></td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center"><span
-                                                class="material-icons-round text-green-500">check_circle</span></td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center"><span
-                                                class="material-icons-round text-green-500">check_circle</span></td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                                        <td class="px-1.5 py-3 whitespace-nowrap"><span
+                                                class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-300">Completed</span>
+                                        </td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
                                             2025-12-07</td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                                            <button
-                                                class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                title="Delete">
-                                                <span class="material-icons-round text-sm">delete</span>
-                                            </button>
+                                        <td class="px-2 py-3 whitespace-nowrap text-center">
+                                            <div class="inline-flex items-center justify-center gap-1"><button
+                                                    type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30"
+                                                    title="Download PDF" aria-label="Download PDF for FEB2 - 029"><span
+                                                        class="material-icons-round text-lg">picture_as_pdf</span></button><button
+                                                    type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                                    title="Edit" aria-label="Edit FEB2 - 029"><span
+                                                        class="material-icons-round text-lg">edit</span></button><button
+                                                    type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700"
+                                                    title="Delete" aria-label="Delete FEB2 - 029"><span
+                                                        class="material-icons-round text-lg">delete</span></button>
+                                            </div>
                                         </td>
                                     </tr>
-                                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="flex items-center space-x-2">
-                                                <button
-                                                    class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 p-1 rounded transition-colors"
-                                                    title="Edit">
-                                                    <span class="material-icons-round text-sm">edit</span>
-                                                </button>
-                                                <button
-                                                    class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                                    title="Download PDF">
-                                                    <span class="material-icons-round text-sm">picture_as_pdf</span>
-                                                </button>
+                                    <tr
+                                        class="odd:bg-white even:bg-gray-50/70 dark:odd:bg-surface-dark dark:even:bg-gray-800/40 hover:bg-blue-50/60 dark:hover:bg-gray-700/60 transition-colors">
+                                        <td class="px-1.5 py-3 text-center"><img
+                                                src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
+                                                alt="User4 profile"
+                                                class="h-10 w-10 mx-auto rounded-full object-cover ring-2 ring-gray-200 dark:ring-gray-600">
+                                        </td>
+                                        <td class="px-2 py-3 whitespace-nowrap font-semibold text-primary">FEB2 - 030
+                                        </td>
+                                        <td
+                                            class="px-2 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-white">
+                                            User4</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">200112345678</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">N4567890</td>
+                                        <td class="px-2 py-3 whitespace-nowrap">
+                                            <div class="flex flex-col gap-0.5 text-gray-700 dark:text-gray-300">
+                                                <span>0701112222</span><span
+                                                    class="text-green-600 dark:text-green-400">0723334444</span>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div
-                                                class="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                                                <img src="https://hughesfioretti.com/wp-content/uploads/2024/01/white-bg-1-1024x819.jpg"
-                                                    alt="Pilgrim profile image" class="h-full w-full object-cover">
+                                        <td class="px-1.5 py-3 whitespace-nowrap"><span
+                                                class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">50,000
+                                                pending</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-1.5 py-3 text-center"><span
+                                                class="material-icons-round text-lg text-green-500"
+                                                aria-label="Available" title="Available">check_circle</span></td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                                            2025-12-07</td>
+                                        <td class="px-2 py-3 whitespace-nowrap text-center">
+                                            <div class="inline-flex items-center justify-center gap-1"><button
+                                                    type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30"
+                                                    title="Download PDF" aria-label="Download PDF for FEB2 - 030"><span
+                                                        class="material-icons-round text-lg">picture_as_pdf</span></button><button
+                                                    type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                                    title="Edit" aria-label="Edit FEB2 - 030"><span
+                                                        class="material-icons-round text-lg">edit</span></button><button
+                                                    type="button"
+                                                    class="h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700"
+                                                    title="Delete" aria-label="Delete FEB2 - 030"><span
+                                                        class="material-icons-round text-lg">delete</span></button>
                                             </div>
                                         </td>
-                                        <td class="px-4 py-3 whitespace-nowrap font-medium text-primary">FEB2 - 063
-                                        </td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            <div class="text-sm font-medium text-gray-900 dark:text-white">User4</div>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                            P1234567
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                            191012345678
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                            No 345/1/1, Colombo, Sri Lanka </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                            0779998888
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                            0717776666
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap">
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-red-600 dark:text-red-400">50,000</span>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                            <span class="material-icons-round text-green-500">check_circle</span>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                            <span class="material-icons-round text-green-500">check_circle</span>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                            <span class="material-icons-round text-green-500">check_circle</span>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                            <span class="material-icons-round text-green-500">check_circle</span>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                            2025-12-07
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap text-center">
-                            <button
-                                class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1 rounded transition-colors"
-                                title="Delete">
-                                <span class="material-icons-round text-sm">delete</span>
-                            </button>
-                        </td>
-                        </tr>
-                        </tbody>
-                        </table>
-                    </div>
-                    <div
-                        class="bg-gray-50 dark:bg-gray-800 px-4 py-3 border-t border-gray-200 dark:border-gray-700 sm:px-6">
-                        <div class="flex items-center justify-between">
-                            <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-                                <div>
-                                    <p class="text-sm text-gray-700 dark:text-gray-300">
-                                        Showing <span class="font-medium">1</span> to <span class="font-medium">4</span>
-                                        of <span class="font-medium">120</span> results
-                                    </p>
-                                </div>
-                                <div>
-                                    <nav aria-label="Pagination"
-                                        class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
-                                        <a class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600"
-                                            href="#">
-                                            <span class="material-icons-round text-sm">chevron_left</span>
-                                        </a>
-                                        <a aria-current="page"
-                                            class="z-10 bg-blue-50 dark:bg-blue-900 border-primary text-primary relative inline-flex items-center px-4 py-2 border text-sm font-medium"
-                                            href="#">1</a>
-                                        <a class="bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600 relative inline-flex items-center px-4 py-2 border text-sm font-medium"
-                                            href="#">2</a>
-                                        <a class="bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600 relative inline-flex items-center px-4 py-2 border text-sm font-medium"
-                                            href="#">3</a>
-                                        <a class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600"
-                                            href="#">
-                                            <span class="material-icons-round text-sm">chevron_right</span>
-                                        </a>
-                                    </nav>
-                                </div>
+                        <div
+                            class="bg-gray-50 dark:bg-gray-800 px-4 py-3 border-t border-gray-200 dark:border-gray-700 sm:px-6">
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Showing <span class="font-semibold text-gray-900 dark:text-white">1</span> to <span
+                                        class="font-semibold text-gray-900 dark:text-white">4</span> of <span
+                                        class="font-semibold text-gray-900 dark:text-white">120</span> results
+                                </p>
+                                <nav aria-label="Pagination"
+                                    class="inline-flex self-start sm:self-auto rounded-lg shadow-sm">
+                                    <button type="button" aria-label="Previous page"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-l-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-500 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"><span
+                                            class="material-icons-round text-lg">chevron_left</span></button>
+                                    <button type="button" aria-current="page"
+                                        class="-ml-px inline-flex h-9 min-w-9 items-center justify-center border border-primary bg-blue-50 px-3 text-sm font-semibold text-primary dark:bg-blue-900/40">1</button>
+                                    <button type="button"
+                                        class="-ml-px inline-flex h-9 min-w-9 items-center justify-center border border-gray-300 bg-white px-3 text-sm font-medium text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">2</button>
+                                    <button type="button"
+                                        class="-ml-px inline-flex h-9 min-w-9 items-center justify-center border border-gray-300 bg-white px-3 text-sm font-medium text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">3</button>
+                                    <button type="button" aria-label="Next page"
+                                        class="-ml-px inline-flex h-9 w-9 items-center justify-center rounded-r-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-500 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"><span
+                                            class="material-icons-round text-lg">chevron_right</span></button>
+                                </nav>
                             </div>
                         </div>
                     </div>
@@ -846,6 +818,148 @@
             </div>
         </main>
     </div>
+    <dialog id="document-status-dialog" class="pilgrim-dialog w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-white p-0 text-gray-800 shadow-2xl dark:bg-gray-800 dark:text-gray-100" aria-labelledby="document-dialog-title">
+        <div class="max-h-[85vh] overflow-y-auto p-6">
+            <div class="mb-5 flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="document-dialog-icon" class="material-icons-round text-3xl text-green-500" aria-hidden="true">check_circle</span>
+                    <div>
+                        <p id="document-dialog-record" class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"></p>
+                        <h2 id="document-dialog-title" class="text-xl font-semibold"></h2>
+                    </div>
+                </div>
+                <button type="button" data-close-status class="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white" aria-label="Close document details">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <p id="document-dialog-status" class="rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300"></p>
+            <div id="document-preview-content" class="mt-4"></div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" data-close-status class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Close</button>
+            </div>
+        </div>
+    </dialog>
+    <dialog id="delete-confirmation-dialog" class="pilgrim-dialog w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-gray-800 shadow-2xl dark:bg-gray-800 dark:text-gray-100" aria-labelledby="delete-dialog-title">
+        <div class="p-6">
+            <div class="flex items-start gap-3">
+                <span class="material-icons-round rounded-full bg-red-100 p-2 text-red-600 dark:bg-red-900/40 dark:text-red-300" aria-hidden="true">warning</span>
+                <div>
+                    <h2 id="delete-dialog-title" class="text-lg font-semibold">Delete this pilgrim?</h2>
+                    <p id="delete-dialog-record" class="mt-1 text-sm text-gray-600 dark:text-gray-300"></p>
+                    <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">Are you sure you want to delete this pilgrim? This action cannot be undone.</p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" data-cancel-delete class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">Cancel</button>
+                <button type="button" id="confirm-delete-button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete pilgrim</button>
+            </div>
+        </div>
+    </dialog>
+    <div id="pilgrim-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-2 rounded-lg bg-gray-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+        <span class="material-icons-round text-green-400">check_circle</span>
+        <span id="pilgrim-toast-message"></span>
+    </div>
+    <script>
+        (() => {
+            const tables = Array.from(document.querySelectorAll(".pilgrim-table"));
+            tables.forEach((table) => {
+                const headerCells = Array.from(table.tHead.rows[0].cells);
+                const columnIndex = (label) => headerCells.findIndex((header) => header.textContent.trim() === label);
+                const cellText = (row, label) => {
+                    const index = columnIndex(label);
+                    return index >= 0 && row.cells[index] ? row.cells[index].textContent.trim() : "";
+                };
+                table.querySelectorAll('tbody button[title]').forEach((button) => {
+                    const styles = {
+                        "Download PDF": "h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30",
+                        Edit: "h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30",
+                        Delete: "h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700"
+                    };
+                    if (!styles[button.title]) return;
+                    button.type = "button";
+                    button.className = styles[button.title];
+                    button.setAttribute("aria-label", `${button.title} ${cellText(button.closest("tr"), "Reg No")}`);
+                });
+                table.querySelectorAll("tbody .material-icons-round").forEach((icon) => {
+                    const iconName = icon.textContent.trim();
+                    if (iconName !== "check_circle" && iconName !== "cancel") return;
+                    const cell = icon.closest("td");
+                    const recordRow = icon.closest("tr");
+                    const documentName = headerCells[cell.cellIndex].textContent.trim();
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary dark:hover:bg-gray-700";
+                    button.dataset.documentStatus = iconName === "check_circle" ? "Available" : "Missing";
+                    button.dataset.documentName = documentName;
+                    button.setAttribute("aria-label", `${documentName}: ${button.dataset.documentStatus} for ${cellText(recordRow, "Reg No")}`);
+                    button.title = `${documentName}: ${button.dataset.documentStatus}`;
+                    icon.setAttribute("aria-hidden", "true");
+                    button.append(icon);
+                    cell.replaceChildren(button);
+                });
+            });
+
+            const statusDialog = document.getElementById("document-status-dialog");
+            const deleteDialog = document.getElementById("delete-confirmation-dialog");
+            let pendingDeleteRow = null;
+            const getRecordText = (row, label) => {
+                const headers = Array.from(row.closest("table").tHead.rows[0].cells);
+                const index = headers.findIndex((header) => header.textContent.trim() === label);
+                return index >= 0 && row.cells[index] ? row.cells[index].textContent.trim() : "";
+            };
+            document.addEventListener("click", (event) => {
+                const statusButton = event.target.closest("[data-document-status]");
+                if (statusButton) {
+                    const available = statusButton.dataset.documentStatus === "Available";
+                    const documentNames = { BC: "Birth Certificate (BC)", ID: "National Identity Card (NIC)", PP: "Passport", Passport: "Passport", Agreement: "Participation Agreement" };
+                    const name = documentNames[statusButton.dataset.documentName] || statusButton.dataset.documentName;
+                    document.getElementById("document-dialog-title").textContent = name;
+                    document.getElementById("document-dialog-record").textContent = `${getRecordText(statusButton.closest("tr"), "Reg No")} · ${getRecordText(statusButton.closest("tr"), "Name")}`;
+                    document.getElementById("document-dialog-status").textContent = `Status: ${statusButton.dataset.documentStatus}`;
+                    document.getElementById("document-dialog-status").className = available
+                        ? "rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                        : "rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800 dark:bg-red-900/30 dark:text-red-300";
+                    const statusIcon = document.getElementById("document-dialog-icon");
+                    statusIcon.textContent = available ? "check_circle" : "cancel";
+                    statusIcon.className = `material-icons-round text-3xl ${available ? "text-green-500" : "text-red-500"}`;
+                    window.renderPilgrimDocumentPreview(statusButton.closest("tr"), name, available);
+                    statusDialog.showModal();
+                    return;
+                }
+                if (event.target.closest("[data-close-status]")) statusDialog.close();
+                if (event.target.closest("[data-cancel-delete]")) {
+                    pendingDeleteRow = null;
+                    deleteDialog.close();
+                }
+                const deleteButton = event.target.closest('button[title="Delete"]');
+                if (deleteButton) {
+                    pendingDeleteRow = deleteButton.closest("tr");
+                    document.getElementById("delete-dialog-record").textContent = `${getRecordText(pendingDeleteRow, "Name")} · ${getRecordText(pendingDeleteRow, "Reg No")}`;
+                    deleteDialog.showModal();
+                }
+            });
+            document.getElementById("confirm-delete-button").addEventListener("click", () => {
+                if (pendingDeleteRow) {
+                    const table = pendingDeleteRow.closest("table");
+                    pendingDeleteRow.remove();
+                    const summary = Array.from(document.querySelectorAll("p")).find((paragraph) => paragraph.textContent.trim().startsWith("Showing "));
+                    if (summary) {
+                        const counts = summary.querySelectorAll("span");
+                        if (counts.length >= 3) {
+                            const visibleRows = table.tBodies[0].rows.length;
+                            const total = Math.max(0, Number(counts[2].textContent) - 1);
+                            counts[0].textContent = visibleRows ? "1" : "0";
+                            counts[1].textContent = String(Math.min(visibleRows, total));
+                            counts[2].textContent = String(total);
+                        }
+                    }
+                }
+                pendingDeleteRow = null;
+                deleteDialog.close();
+                window.showPilgrimToast("Pilgrim deleted successfully.");
+            });
+        })();
+    </script>
 </body>
 
 </html>

@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="icon" type="image/x-icon" href="https://mahameghadharmayathra.lk/resources/mahamegha-logo.png">
+    <script src="pilgrim-document-preview.js"></script>
     <script>
         tailwind.config = {
             darkMode: "class",
@@ -34,6 +35,36 @@
     <style>
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
+        }
+        .pilgrim-table th,
+        .pilgrim-table td {
+            padding: 0.7rem 0.55rem;
+            vertical-align: middle;
+        }
+        .pilgrim-table th {
+            white-space: nowrap;
+        }
+        .pilgrim-table tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+        .pilgrim-table tbody tr:nth-child(even) {
+            background-color: rgba(249, 250, 251, 0.7);
+        }
+        .dark .pilgrim-table tbody tr:nth-child(odd) {
+            background-color: #1e293b;
+        }
+        .dark .pilgrim-table tbody tr:nth-child(even) {
+            background-color: rgba(31, 41, 55, 0.4);
+        }
+        .pilgrim-table tbody tr:hover {
+            background-color: #eff6ff;
+        }
+        .dark .pilgrim-table tbody tr:hover {
+            background-color: rgba(55, 65, 81, 0.7);
+        }
+        .pilgrim-dialog::backdrop {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
         }
     </style>
 </head>
@@ -492,7 +523,7 @@
                     <div
                         class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
                         <div class="overflow-x-auto">
-                            <table class="w-full min-w-[1080px] text-left border-collapse">
+                            <table class="pilgrim-table w-full min-w-[1080px] text-left border-collapse">
                                 <caption class="sr-only">Pilgrim registration records</caption>
                                 <thead class="bg-secondary text-white text-xs uppercase tracking-wider">
                                     <tr>
@@ -531,11 +562,11 @@
                                         <td class="px-3 py-3 text-center" title="Missing"><span class="material-icons-round text-lg text-red-500" aria-label="Missing">cancel</span></td>
                                         <td class="px-3 py-3 text-center" title="Available"><span class="material-icons-round text-lg text-green-500" aria-label="Available">check_circle</span></td>
                                         <td class="px-3 py-3 whitespace-nowrap text-gray-600 dark:text-gray-300">2025-12-07</td>
-                                        <td class="px-1 py-3 whitespace-nowrap text-center">
+                                        <td class="px-4 py-3 whitespace-nowrap text-center">
                                             <div class="inline-flex items-center justify-center gap-1">
-                                                <button type="button" class="h-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors" title="Download PDF" aria-label="Download PDF for FEB2 - 027"><span class="material-icons-round text-lg">picture_as_pdf</span></button>
-                                                <button type="button" class="h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors" title="Edit" aria-label="Edit FEB2 - 027"><span class="material-icons-round text-lg">edit</span></button>
-                                                <button type="button" class="h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700 transition-colors" title="Delete" aria-label="Delete FEB2 - 027"><span class="material-icons-round text-lg">delete</span></button>
+                                                <button type="button" class="h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30" title="Download PDF" aria-label="Download PDF for FEB2 - 028"><span class="material-icons-round text-lg">picture_as_pdf</span></button>
+                                                <button type="button" class="h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30" title="Edit" aria-label="Edit FEB2 - 028"><span class="material-icons-round text-lg">edit</span></button>
+                                                <button type="button" class="h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700" title="Delete" aria-label="Delete FEB2 - 028"><span class="material-icons-round text-lg">delete</span></button>
                                             </div>
                                         </td>
                                     </tr>
@@ -610,6 +641,194 @@
                 </div>
         </main>
     </div>
+    <dialog id="document-status-dialog" class="pilgrim-dialog w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-white p-0 text-gray-800 shadow-2xl dark:bg-gray-800 dark:text-gray-100" aria-labelledby="document-dialog-title">
+        <div class="max-h-[85vh] overflow-y-auto p-6">
+            <div class="mb-5 flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="document-dialog-icon" class="material-icons-round text-3xl text-green-500" aria-hidden="true">check_circle</span>
+                    <div>
+                        <p id="document-dialog-record" class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"></p>
+                        <h2 id="document-dialog-title" class="text-xl font-semibold"></h2>
+                    </div>
+                </div>
+                <button type="button" data-close-status class="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white" aria-label="Close document details">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <p id="document-dialog-status" class="rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300"></p>
+            <div id="document-preview-content" class="mt-4"></div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" data-close-status class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Close</button>
+            </div>
+        </div>
+    </dialog>
+    <dialog id="delete-confirmation-dialog" class="pilgrim-dialog w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-gray-800 shadow-2xl dark:bg-gray-800 dark:text-gray-100" aria-labelledby="delete-dialog-title">
+        <div class="p-6">
+            <div class="flex items-start gap-3">
+                <span class="material-icons-round rounded-full bg-red-100 p-2 text-red-600 dark:bg-red-900/40 dark:text-red-300" aria-hidden="true">warning</span>
+                <div>
+                    <h2 id="delete-dialog-title" class="text-lg font-semibold">Delete this pilgrim?</h2>
+                    <p id="delete-dialog-record" class="mt-1 text-sm text-gray-600 dark:text-gray-300"></p>
+                    <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">Are you sure you want to delete this pilgrim? This action cannot be undone.</p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" data-cancel-delete class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">Cancel</button>
+                <button type="button" id="confirm-delete-button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete pilgrim</button>
+            </div>
+        </div>
+    </dialog>
+    <div id="pilgrim-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-2 rounded-lg bg-gray-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+        <span class="material-icons-round text-green-400">check_circle</span>
+        <span id="pilgrim-toast-message"></span>
+    </div>
+    <script>
+        (() => {
+            const tables = Array.from(document.querySelectorAll(".pilgrim-table"));
+
+            tables.forEach((table) => {
+                const headers = Array.from(table.tHead.rows[0].cells);
+                if (headers[0].textContent.trim() === "Actions" &&
+                    headers.some((header) => header.textContent.trim() === "Mobile 2")) {
+                    const firstActionsHeader = headers[0];
+                    const mobileTwoHeader = headers.find((header) => header.textContent.trim() === "Mobile 2");
+                    const finalActionsHeader = headers[headers.length - 1];
+                    firstActionsHeader.remove();
+                    mobileTwoHeader.remove();
+                    finalActionsHeader.textContent = "Actions";
+
+                    Array.from(table.tBodies[0].rows).forEach((row) => {
+                        const cells = Array.from(row.cells);
+                        const leadingActions = cells[0];
+                        const mobileCell = cells[4];
+                        const mobileTwoCell = cells[5];
+                        const actionsCell = cells[cells.length - 1];
+                        const phoneNumbers = [mobileCell.textContent.trim(), mobileTwoCell.textContent.trim()];
+                        const phoneList = document.createElement("div");
+                        phoneList.className = "flex flex-col gap-0.5 text-gray-700 dark:text-gray-300";
+                        phoneNumbers.forEach((number) => {
+                            const phone = document.createElement("span");
+                            phone.textContent = number;
+                            phoneList.append(phone);
+                        });
+                        mobileCell.replaceChildren(phoneList);
+                        mobileTwoCell.remove();
+
+                        const actionGroup = document.createElement("div");
+                        actionGroup.className = "inline-flex items-center justify-center gap-1";
+                        Array.from(leadingActions.querySelectorAll("button")).forEach((button) => actionGroup.append(button));
+                        Array.from(actionsCell.querySelectorAll("button")).forEach((button) => actionGroup.append(button));
+                        actionsCell.replaceChildren(actionGroup);
+                        leadingActions.remove();
+                    });
+                }
+
+                const headerCells = Array.from(table.tHead.rows[0].cells);
+                const columnIndex = (label) => headerCells.findIndex((header) => header.textContent.trim() === label);
+                const cellText = (row, label) => {
+                    const index = columnIndex(label);
+                    return index >= 0 && row.cells[index] ? row.cells[index].textContent.trim() : "";
+                };
+
+                table.querySelectorAll('tbody button[title]').forEach((button) => {
+                    const type = button.title;
+                    const styles = {
+                        "Download PDF": "h-8 w-8 inline-flex items-center justify-center rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30",
+                        Edit: "h-8 w-8 inline-flex items-center justify-center rounded-md text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30",
+                        Delete: "h-8 w-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-red-600 dark:hover:bg-gray-700"
+                    };
+                    if (!styles[type]) return;
+                    button.type = "button";
+                    button.className = styles[type];
+                    button.setAttribute("aria-label", `${type} ${cellText(button.closest("tr"), "Reg No")}`);
+                });
+
+                table.querySelectorAll("tbody .material-icons-round").forEach((icon) => {
+                    const iconName = icon.textContent.trim();
+                    if (iconName !== "check_circle" && iconName !== "cancel") return;
+                    const cell = icon.closest("td");
+                    const recordRow = icon.closest("tr");
+                    const documentName = headerCells[cell.cellIndex].textContent.trim();
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary dark:hover:bg-gray-700";
+                    button.dataset.documentStatus = iconName === "check_circle" ? "Available" : "Missing";
+                    button.dataset.documentName = documentName;
+                    button.setAttribute("aria-label", `${documentName}: ${button.dataset.documentStatus} for ${cellText(recordRow, "Reg No")}`);
+                    button.title = `${documentName}: ${button.dataset.documentStatus}`;
+                    icon.setAttribute("aria-hidden", "true");
+                    button.append(icon);
+                    cell.replaceChildren(button);
+                });
+            });
+
+            const statusDialog = document.getElementById("document-status-dialog");
+            const deleteDialog = document.getElementById("delete-confirmation-dialog");
+            let pendingDeleteRow = null;
+            const getRecordText = (row, label) => {
+                const table = row.closest("table");
+                const headers = Array.from(table.tHead.rows[0].cells);
+                const index = headers.findIndex((header) => header.textContent.trim() === label);
+                return index >= 0 && row.cells[index] ? row.cells[index].textContent.trim() : "";
+            };
+
+            document.addEventListener("click", (event) => {
+                const statusButton = event.target.closest("[data-document-status]");
+                if (statusButton) {
+                    const available = statusButton.dataset.documentStatus === "Available";
+                    const documentNames = { BC: "Birth Certificate (BC)", ID: "National Identity Card (NIC)", PP: "Passport", Passport: "Passport", Agreement: "Participation Agreement" };
+                    const name = documentNames[statusButton.dataset.documentName] || statusButton.dataset.documentName;
+                    document.getElementById("document-dialog-title").textContent = name;
+                    document.getElementById("document-dialog-record").textContent = `${getRecordText(statusButton.closest("tr"), "Reg No")} · ${getRecordText(statusButton.closest("tr"), "Name")}`;
+                    document.getElementById("document-dialog-status").textContent = `Status: ${statusButton.dataset.documentStatus}`;
+                    document.getElementById("document-dialog-status").className = available
+                        ? "rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                        : "rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800 dark:bg-red-900/30 dark:text-red-300";
+                    const statusIcon = document.getElementById("document-dialog-icon");
+                    statusIcon.textContent = available ? "check_circle" : "cancel";
+                    statusIcon.className = `material-icons-round text-3xl ${available ? "text-green-500" : "text-red-500"}`;
+                    window.renderPilgrimDocumentPreview(statusButton.closest("tr"), name, available);
+                    statusDialog.showModal();
+                    return;
+                }
+
+                if (event.target.closest("[data-close-status]")) statusDialog.close();
+                if (event.target.closest("[data-cancel-delete]")) {
+                    pendingDeleteRow = null;
+                    deleteDialog.close();
+                }
+                const deleteButton = event.target.closest('button[title="Delete"]');
+                if (deleteButton) {
+                    pendingDeleteRow = deleteButton.closest("tr");
+                    const registration = getRecordText(pendingDeleteRow, "Reg No");
+                    const name = getRecordText(pendingDeleteRow, "Name");
+                    document.getElementById("delete-dialog-record").textContent = `${name} · ${registration}`;
+                    deleteDialog.showModal();
+                }
+            });
+
+            document.getElementById("confirm-delete-button").addEventListener("click", () => {
+                if (pendingDeleteRow) {
+                    const table = pendingDeleteRow.closest("table");
+                    pendingDeleteRow.remove();
+                    const summary = Array.from(document.querySelectorAll("p")).find((paragraph) => paragraph.textContent.trim().startsWith("Showing "));
+                    if (summary) {
+                        const counts = summary.querySelectorAll("span");
+                        if (counts.length >= 3) {
+                            const visibleRows = table.tBodies[0].rows.length;
+                            const total = Math.max(0, Number(counts[2].textContent) - 1);
+                            counts[0].textContent = visibleRows ? "1" : "0";
+                            counts[1].textContent = String(Math.min(visibleRows, total));
+                            counts[2].textContent = String(total);
+                        }
+                    }
+                }
+                pendingDeleteRow = null;
+                deleteDialog.close();
+                window.showPilgrimToast("Pilgrim deleted successfully.");
+            });
+        })();
+    </script>
 </body>
 
 </html>
